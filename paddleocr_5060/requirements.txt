@@ -1,0 +1,15 @@
+# RTX 5060 (Blackwell) 전용 — cu129 빌드
+#
+# 권장: setup.ps1 을 쓰면 아래가 자동 설치됩니다.
+#   powershell -ExecutionPolicy Bypass -File .\setup.ps1
+#
+# 수동 설치 시 (Python 3.12 venv 안에서):
+#   pip install paddlepaddle-gpu==3.2.1 -i https://www.paddlepaddle.org.cn/packages/stable/cu129/
+#   pip install paddleocr pypdfium2 reportlab
+#
+# ※ Blackwell(RTX 50)은 반드시 cu129 빌드라야 GPU 가속이 됩니다(cu126이면 CPU 폴백).
+#   NVIDIA 드라이버가 CUDA 12.9+ 를 지원해야 합니다.
+
+paddleocr
+pypdfium2
+reportlab

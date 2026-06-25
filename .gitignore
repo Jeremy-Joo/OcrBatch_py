@@ -1,0 +1,24 @@
+# ── Python ─────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.python-version
+
+# ── .NET / C# ──────────────────────────────────────
+bin/
+obj/
+*.user
+
+# ── OCR 산출물 · 모델 · 데이터 (머신 종속/대용량) ──
+tessdata_best/
+samples/
+*.pdf
+*.log
+
+# ── OS / 에디터 ────────────────────────────────────
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

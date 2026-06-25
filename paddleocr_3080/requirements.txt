@@ -1,0 +1,15 @@
+# RTX 3080 (Ampere/Ada) 전용 — cu126 빌드
+#
+# 권장: setup.ps1 을 쓰면 아래가 자동 설치됩니다.
+#   powershell -ExecutionPolicy Bypass -File .\setup.ps1
+#
+# 수동 설치 시 (Python 3.12 venv 안에서):
+#   pip install paddlepaddle-gpu==3.0.0 -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+#   pip install paddleocr pypdfium2 reportlab
+#
+# ※ paddlepaddle-gpu 는 일반 PyPI 가 아닌 위 전용 인덱스(cu126)에서 받아야 합니다.
+#   그래서 이 파일에는 버전만 적어두고, 설치는 setup.ps1 또는 위 명령으로 하세요.
+
+paddleocr
+pypdfium2
+reportlab

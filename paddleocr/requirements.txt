@@ -1,0 +1,20 @@
+# PaddleOCR 검색가능 PDF 파이프라인 의존성
+#
+# 권장 설치 (Python 3.12, uv 사용):
+#   uv venv --python 3.12 .venv
+#   .venv\Scripts\activate
+#   uv pip install -r requirements.txt
+#
+# 참고:
+#  - paddlepaddle: CPU 빌드. GPU(데스크톱 Ampere 등)에서 가속하려면
+#    아래 한 줄을 지우고 CUDA 버전(예: paddlepaddle-gpu)을 설치하세요.
+#    Windows GPU 빌드는 일부 신형 아키텍처(Blackwell 등)에서 빈 결과를
+#    낼 수 있어 ocr_engine.py가 자동으로 CPU 폴백합니다.
+#  - 첫 실행 시 PaddleOCR 한글 모델(det/rec)은 자동 다운로드됩니다.
+
+paddlepaddle
+paddleocr
+pypdfium2
+reportlab
+Pillow
+numpy
