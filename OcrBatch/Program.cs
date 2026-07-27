@@ -125,7 +125,7 @@ for (int i = 0; i < pdfs.Length; i++)
     Console.WriteLine($"   ▶ {name} ({Mb(srcSize)} MB) — 고정밀 OCR 실행 중...\n");
 
     var sw = Stopwatch.StartNew();
-    int exit = RunOcr(BuildArgs(src, dst, mode), BestTessdata, gsBin);
+    int exit = RunOcr(BuildArgs(src, dst, mode, gsFound), BestTessdata, gsBin);
     sw.Stop();
     fileDurations.Add(sw.Elapsed);
 
@@ -153,7 +153,7 @@ return fail == 0 ? 0 : 2;
 
 // ── 헬퍼 ─────────────────────────────────────────────────────────────────────
 
-static string BuildArgs(string src, string dst, string mode)
+static string BuildArgs(string src, string dst, string mode, bool hasGhostscript)
 {
     var a = new List<string>
     {
@@ -168,8 +168,9 @@ static string BuildArgs(string src, string dst, string mode)
     }
     else
     {
+        // 재압축 없음. Ghostscript가 있을 때만 무손실 최적화(없으면 0)
         a.Add("--output-type"); a.Add("pdf");
-        a.Add("--optimize"); a.Add("0");
+        a.Add("--optimize"); a.Add(hasGhostscript ? "1" : "0");
     }
     a.Add(Quote(src));
     a.Add(Quote(dst));
