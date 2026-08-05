@@ -22,3 +22,5 @@ samples/
 .idea/
 .DS_Store
 Thumbs.db
+pull.bat
+push.bat
